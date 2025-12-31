@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Chat</h1>
+    <input id="startchat" type="hidden" data-roomid ="<%= roomId %>">
+    <input type="text", id="username" placeholder="username...">
+    <input type="text", id="newmsg" placeholder="message ...">
+    <button id = "btn">Send</button>
+
+    <ul id = "listmsg">
+
+    </ul>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        var socket = io()
+        let startChat = document.getElementById("startchat")
+
+        let btn = document.getElementById("btn")
+        let newmsg = document.getElementById("newmsg")
+        let username = document.getElementById("username")
+        let listmsg = document.getElementById("listmsg")
+        socket.emit("join_room", {
+            roomId : startChat.getAttribute("data-roomid")
+        })
+
+        btn.onclick = () => {
+            socket.emit("msg_send", { 
+                msg: newmsg.value,
+                username : username.value,
+                roomId : startChat.getAttribute("data-roomid")
+            })
+        }
+        socket.on("msg_rcvd", (data) => {
+            let limg = document.createElement("li")
+            limg.innerText = `${data.username}: ${data.msg}`
+            listmsg.appendChild(limg)
+        })
+    </script>
+
+</body>
+
+</html>
