@@ -6,7 +6,7 @@ This project demonstrates how to create socket rooms to allow real-time messagin
 
 ---
 
-## 🚀 Features
+## Features
 
 ✔️ Real-time messaging between connected users  
 ✔️ Room-based communication (private or group chat)  
@@ -16,7 +16,7 @@ This project demonstrates how to create socket rooms to allow real-time messagin
 
 ---
 
-## 🧠 How It Works
+##  How It Works
 
 1. Users connect via Socket.IO  
 2. Each user joins a **room** by room ID  
@@ -29,14 +29,14 @@ Socket.IO rooms are logical groupings — you use `socket.join(roomId)` on the s
 
 ## 🛠 Installation
 
-### 📦 Requirements
+###  Requirements
 
 - Node.js (>= 14.x)
 - npm or Yarn
 
 ---
 
-### 📥 Setup
+###  Setup
 
 1. **Clone the repository**
    ```bash
